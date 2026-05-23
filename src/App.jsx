@@ -7,6 +7,8 @@ import {
 import Dashboard from "./pages/Dashboard";
 import Signup from "./auth/Signup";
 import Login from "./auth/Login";
+import Profile from "./pages/Profile";
+import ProtectedRoute from "./auth/ProtectedRoute";
 
 function App() {
   return (
@@ -15,9 +17,22 @@ function App() {
       <Routes>
 
         <Route
-          path="/"
-          element={<Dashboard />}
-        />
+  path="/profile"
+  element={
+    <ProtectedRoute>
+      <Profile />
+    </ProtectedRoute>
+  }
+/>
+
+        <Route
+  path="/"
+  element={
+    <ProtectedRoute>
+      <Dashboard />
+    </ProtectedRoute>
+  }
+/>
 
         <Route
           path="/signup"
