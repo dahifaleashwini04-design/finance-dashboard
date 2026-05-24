@@ -2,6 +2,7 @@ import {
   BrowserRouter,
   Routes,
   Route,
+  Navigate,
 } from "react-router-dom";
 
 import Dashboard from "./pages/Dashboard";
@@ -11,42 +12,62 @@ import Profile from "./pages/Profile";
 import ProtectedRoute from "./auth/ProtectedRoute";
 
 function App() {
+
   return (
+
     <BrowserRouter>
 
       <Routes>
 
-        <Route
-  path="/profile"
-  element={
-    <ProtectedRoute>
-      <Profile />
-    </ProtectedRoute>
-  }
-/>
-
-        <Route
-  path="/"
-  element={
-    <ProtectedRoute>
-      <Dashboard />
-    </ProtectedRoute>
-  }
-/>
-
-        <Route
-          path="/signup"
-          element={<Signup />}
-        />
+        {/* LOGIN */}
 
         <Route
           path="/login"
           element={<Login />}
         />
 
+        {/* SIGNUP */}
+
+        <Route
+          path="/signup"
+          element={<Signup />}
+        />
+
+        {/* DASHBOARD */}
+
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <Dashboard />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* PROFILE */}
+
+        <Route
+          path="/profile"
+          element={
+            <ProtectedRoute>
+              <Profile />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* DEFAULT ROUTE */}
+
+        <Route
+          path="*"
+          element={
+            <Navigate to="/dashboard" />
+          }
+        />
+
       </Routes>
 
     </BrowserRouter>
+
   );
 }
 
